@@ -2,7 +2,13 @@
 
 All notable changes to The Chronicle Binder are documented here.
 
-## 0.1.0 - 2026-11-15
+## 1.1 - 2026-12-01
+
+### Added
+
+- Catalog entries for *Halo: War in the Gray* and *Halo: Because the Days Are Evil*, including their publication and writer metadata.
+
+## 1.0 - 2026-11-15
 
 ### Added
 

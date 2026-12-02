@@ -110,10 +110,12 @@ class ArticleParsingTests(unittest.TestCase):
     def test_known_chronicle_catalog_has_unique_titles_and_urls(self):
         titles = [entry.title for entry in KNOWN_CHRONICLES]
         urls = [entry.url for entry in KNOWN_CHRONICLES]
-        self.assertEqual(len(KNOWN_CHRONICLES), 25)
+        self.assertEqual(len(KNOWN_CHRONICLES), 27)
         self.assertEqual(len(titles), len(set(titles)))
         self.assertEqual(len(urls), len(set(urls)))
         self.assertIn("https://www.halowaypoint.com/news/halo-veritas-aeterna", urls)
+        self.assertIn("https://www.halowaypoint.com/news/halo-war-in-the-gray", urls)
+        self.assertIn("https://www.halowaypoint.com/news/halo-because-the-days-are-evil", urls)
         self.assertNotIn("https://www.halowaypoint.com/news/halo-still-midnight", urls)
         self.assertTrue(all("halowaypoint.com/news/" in url for url in urls))
         self.assertTrue(all(entry.published.count("-") == 2 for entry in KNOWN_CHRONICLES))
@@ -124,13 +126,23 @@ class ArticleParsingTests(unittest.TestCase):
         winter = chronicle_for_url("https://www.halowaypoint.com/en/news/halo-winter-contention")
         elegy = chronicle_for_url("https://www.halowaypoint.com/news/halo-elegy")
         foehammer = chronicle_for_url("https://www.halowaypoint.com/en-gb/news/halo-foehammers-last-flight")
+        war_in_the_gray = chronicle_for_url("https://www.halowaypoint.com/news/halo-war-in-the-gray")
+        days_are_evil = chronicle_for_url("https://www.halowaypoint.com/news/halo-because-the-days-are-evil")
         self.assertIsNotNone(winter)
         self.assertIsNotNone(elegy)
         self.assertIsNotNone(foehammer)
+        self.assertIsNotNone(war_in_the_gray)
+        self.assertIsNotNone(days_are_evil)
         self.assertEqual(winter.authors, DEFAULT_AUTHORS)
         self.assertEqual(elegy.authors, ("Jeremy Patenaude",))
         self.assertEqual(foehammer.authors, ("Kemi Ashing-Giwa",))
+        self.assertEqual(war_in_the_gray.authors, ("Kenneth Peters",))
+        self.assertEqual(days_are_evil.authors, ("Jeremy Patenaude",))
         self.assertEqual(elegy.published, "2026-11-02")
+        self.assertEqual(war_in_the_gray.published, "2026-11-23")
+        self.assertEqual(war_in_the_gray.series_position, 29)
+        self.assertEqual(days_are_evil.published, "2026-11-30")
+        self.assertEqual(days_are_evil.series_position, 30)
 
     def test_catalog_tracks_subseries_and_narrative_relationships(self):
         academy_one = chronicle_for_url("https://www.halowaypoint.com/news/halo-battle-for-the-academy-part-1")

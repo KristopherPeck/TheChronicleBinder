@@ -35,6 +35,20 @@ class Chronicle:
 
 
 KNOWN_CHRONICLES = (
+    Chronicle(
+        "Halo: Because the Days Are Evil",
+        "https://www.halowaypoint.com/news/halo-because-the-days-are-evil",
+        "2026-11-30",
+        30,
+        ("Jeremy Patenaude",),
+    ),
+    Chronicle(
+        "Halo: War in the Gray",
+        "https://www.halowaypoint.com/news/halo-war-in-the-gray",
+        "2026-11-23",
+        29,
+        ("Kenneth Peters",),
+    ),
     Chronicle("Halo: Veritas Aeterna", "https://www.halowaypoint.com/news/halo-veritas-aeterna", "2026-11-15", 28),
     Chronicle(
         "Halo: Foehammer\u2019s Last Flight",
