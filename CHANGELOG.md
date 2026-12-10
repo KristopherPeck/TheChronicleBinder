@@ -2,6 +2,12 @@
 
 All notable changes to The Chronicle Binder are documented here.
 
+## 1.2 - 2026-12-09
+
+### Added
+
+- Catalog entry for *Halo: Shattered Hourglass*, including it's publication and writer metadata.
+
 ## 1.1 - 2026-12-01
 
 ### Added
