@@ -36,6 +36,13 @@ class Chronicle:
 
 KNOWN_CHRONICLES = (
     Chronicle(
+        "Halo: Shattered Hourglass",
+        "https://www.halowaypoint.com/news/halo-shattered-hourglass",
+        "2026-12-08",
+        31,
+        ("Jeff Easterling",),
+    ),
+    Chronicle(
         "Halo: Because the Days Are Evil",
         "https://www.halowaypoint.com/news/halo-because-the-days-are-evil",
         "2026-11-30",

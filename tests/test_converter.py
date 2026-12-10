@@ -110,12 +110,13 @@ class ArticleParsingTests(unittest.TestCase):
     def test_known_chronicle_catalog_has_unique_titles_and_urls(self):
         titles = [entry.title for entry in KNOWN_CHRONICLES]
         urls = [entry.url for entry in KNOWN_CHRONICLES]
-        self.assertEqual(len(KNOWN_CHRONICLES), 27)
+        self.assertEqual(len(KNOWN_CHRONICLES), 28)
         self.assertEqual(len(titles), len(set(titles)))
         self.assertEqual(len(urls), len(set(urls)))
         self.assertIn("https://www.halowaypoint.com/news/halo-veritas-aeterna", urls)
         self.assertIn("https://www.halowaypoint.com/news/halo-war-in-the-gray", urls)
         self.assertIn("https://www.halowaypoint.com/news/halo-because-the-days-are-evil", urls)
+        self.assertIn("https://www.halowaypoint.com/news/halo-shattered-hourglass", urls)
         self.assertNotIn("https://www.halowaypoint.com/news/halo-still-midnight", urls)
         self.assertTrue(all("halowaypoint.com/news/" in url for url in urls))
         self.assertTrue(all(entry.published.count("-") == 2 for entry in KNOWN_CHRONICLES))
