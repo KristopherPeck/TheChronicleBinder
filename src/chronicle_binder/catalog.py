@@ -36,6 +36,13 @@ class Chronicle:
 
 KNOWN_CHRONICLES = (
     Chronicle(
+        "Halo: The Eidolon Song",
+        "https://www.halowaypoint.com/news/halo-the-eidolon-song",
+        "2026-12-14",
+        32,
+        ("Jeff Easterling", "Alexander Wakeford"),
+    ),
+    Chronicle(
         "Halo: Shattered Hourglass",
         "https://www.halowaypoint.com/news/halo-shattered-hourglass",
         "2026-12-08",

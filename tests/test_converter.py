@@ -110,7 +110,13 @@ class ArticleParsingTests(unittest.TestCase):
     def test_known_chronicle_catalog_has_unique_titles_and_urls(self):
         titles = [entry.title for entry in KNOWN_CHRONICLES]
         urls = [entry.url for entry in KNOWN_CHRONICLES]
-        self.assertEqual(len(KNOWN_CHRONICLES), 28)
+        self.assertEqual(len(KNOWN_CHRONICLES), 29)
+        eidolon = chronicle_for_url("https://www.halowaypoint.com/news/halo-the-eidolon-song")
+        self.assertIsNotNone(eidolon)
+        self.assertEqual(eidolon.title, "Halo: The Eidolon Song")
+        self.assertEqual(eidolon.authors, ("Jeff Easterling", "Alexander Wakeford"))
+        self.assertEqual(eidolon.published, "2026-12-14")
+        self.assertEqual(eidolon.series_position, 32)
         self.assertEqual(len(titles), len(set(titles)))
         self.assertEqual(len(urls), len(set(urls)))
         self.assertIn("https://www.halowaypoint.com/news/halo-veritas-aeterna", urls)
